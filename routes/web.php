@@ -16,4 +16,7 @@ Route::middleware(['auth'])->group(function () {
 
 Route::middleware(['auth',AuthAdmin::class])->group(function () {
     Route::get('/admin', [App\Http\Controllers\AdminController::class, 'index'])->name('admin.index');
+    Route::get('/admin/brands', [App\Http\Controllers\AdminController::class, 'brands'])->name('admin.brands');
+    Route::get('/admin/brand/add', [App\Http\Controllers\AdminController::class, 'add_brand'])->name('admin.brand.add');
+    Route::post('/admin/brand/store', [App\Http\Controllers\AdminController::class, 'brand_store'])->name('admin.brand.store');
 });
